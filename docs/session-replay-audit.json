@@ -1,0 +1,72 @@
+[
+  {
+    "complete_seconds": 23100,
+    "compressed_bytes_read": 4733272064,
+    "compressed_prefix_sha256": "1d7b537741f7c55d5785c5e31970f6a7c5ca298df1e1b995051be16dac73b87b",
+    "day": "2019-01-30",
+    "messages_through_close": 365323585,
+    "min_name_quote_seconds": 23100,
+    "open_and_close_markers_checked": true,
+    "role": "train"
+  },
+  {
+    "complete_seconds": 23100,
+    "compressed_bytes_read": 5484052480,
+    "compressed_prefix_sha256": "88cb9a3eb158747c6d8ef8681040eff14f37c81495f6b11fd1649cf29e6fc4e6",
+    "day": "2019-03-27",
+    "messages_through_close": 419555642,
+    "min_name_quote_seconds": 23100,
+    "open_and_close_markers_checked": true,
+    "role": "train"
+  },
+  {
+    "complete_seconds": 23100,
+    "compressed_bytes_read": 3628072960,
+    "compressed_prefix_sha256": "5b10771c544b5b49f416ff137100bae72136f0b64b5d776b77dd0fc92a91c39e",
+    "day": "2019-07-30",
+    "messages_through_close": 278801009,
+    "min_name_quote_seconds": 23100,
+    "open_and_close_markers_checked": true,
+    "role": "train"
+  },
+  {
+    "complete_seconds": 23100,
+    "compressed_bytes_read": 4045406208,
+    "compressed_prefix_sha256": "869203485da909a3171c72d827a836728b409e252f2d4f159cd22cfca5edb765",
+    "day": "2019-08-30",
+    "messages_through_close": 307274552,
+    "min_name_quote_seconds": 23100,
+    "open_and_close_markers_checked": true,
+    "role": "validation"
+  },
+  {
+    "complete_seconds": 23100,
+    "compressed_bytes_read": 3840933888,
+    "compressed_prefix_sha256": "ae0a250c453490c1e870ca3a535ceb421455f0f024939d7ae8011add1a5321b1",
+    "day": "2019-10-30",
+    "messages_through_close": 290920165,
+    "min_name_quote_seconds": 23100,
+    "open_and_close_markers_checked": true,
+    "role": "validation"
+  },
+  {
+    "complete_seconds": 23100,
+    "compressed_bytes_read": 3495952384,
+    "compressed_prefix_sha256": "6db6ab74f18288ef125c07d9a9917ecb88b4a2cf870a90574dfe0f100e7b8619",
+    "day": "2019-12-30",
+    "messages_through_close": 265920782,
+    "min_name_quote_seconds": 23100,
+    "open_and_close_markers_checked": true,
+    "role": "heldout"
+  },
+  {
+    "complete_seconds": 23100,
+    "compressed_bytes_read": 5551161344,
+    "compressed_prefix_sha256": "daa57f3d31a940d1dadf665bacdc0ac74fc3b7ad0de307b33ce56cd2fd24d679",
+    "day": "2020-01-30",
+    "messages_through_close": 419012667,
+    "min_name_quote_seconds": 23100,
+    "open_and_close_markers_checked": true,
+    "role": "heldout"
+  }
+]

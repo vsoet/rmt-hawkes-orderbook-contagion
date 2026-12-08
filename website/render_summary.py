@@ -8,11 +8,12 @@ TEMPLATE="""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.58 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:24px clamp(16px,4vw,42px) 70px}nav,.actions{display:flex;gap:12px 22px;flex-wrap:wrap}a{color:var(--sky);text-underline-offset:3px}a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--warn);outline-offset:4px}h1{font-size:clamp(2.4rem,7vw,4.75rem);line-height:1.02;letter-spacing:-.05em;margin:.3em 0}h2{font-size:clamp(1.5rem,3.5vw,2.6rem);line-height:1.16;margin:.3em 0 .5em}.overline{font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;color:var(--sky);font-weight:650}header,section{margin:32px 0 45px}p{color:var(--mut)}.note{background:#25201d;border-left:3px solid var(--warn);padding:12px 15px;color:#ffe1c9;border-radius:5px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.panel{border-radius:10px;background:var(--panel);border:1px solid var(--edge);padding:15px}.num{font-size:1.75rem;font-weight:730;letter-spacing:-.03em}.table-wrap{overflow:auto;border:1px solid var(--edge);border-radius:8px}.table-wrap table{border-collapse:collapse;width:100%;min-width:555px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:10px 11px;border-bottom:1px solid var(--edge)}thead th{color:var(--sky)}caption{text-align:left;padding:8px 11px;color:var(--mut)}.actions a{padding:8px 12px;border:1px solid var(--edge);border-radius:8px}.ghost{margin-top:16px}label{display:block;margin:8px 0}.sub{font-size:.88rem}footer{border-top:1px solid var(--edge);padding-top:15px;color:var(--mut)}svg{width:100%;display:block}
 @media(max-width:620px){.grid{grid-template-columns:1fr}}
 </style></head><body><main>
-<nav aria-label="Research navigation"><a href="#results">Results</a><a href="#method">Methods</a><a href="#demo">Synthetic visual</a><a href="https://github.com/vsoet/rmt-hawkes-orderbook-contagion">Code</a></nav>
+<nav aria-label="Research navigation"><a href="#results">Results</a><a href="#method">Methods</a><a href="session-explorer.html">Session explorer</a><a href="#demo">Synthetic visual</a><a href="https://github.com/vsoet/rmt-hawkes-orderbook-contagion">Code</a></nav>
 <header><div class="overline">Quantitative microstructure · Offline research</div>
 <h1>RMT + Hawkes on the Nasdaq opening book</h1><p>Does a causal execution-intensity signal improve risk estimates from high-dimensional covariance cleaning? A locked comparison on the free official sample archive.</p>
+@@SESSION_HERO@@
 <div class="note">Seven nonconsecutive sample dates, not the 25-session macro study. This is a single Nasdaq venue, not the consolidated book or a live trading strategy.</div>
-<div class="actions ghost"><a href="#results">Inspect held-out results</a><a href="technical-note.pdf">Working note (PDF)</a><a href="FREE_OPENING_METHODS.md">Reproduction protocol</a><a href="opening-summary.json">Aggregate results (JSON)</a></div></header>
+<div class="actions ghost"><a href="#results">Inspect opening results</a><a href="session-explorer.html">Explore session diagnostics</a><a href="technical-note.pdf">Working note (PDF)</a><a href="FREE_OPENING_METHODS.md">Reproduction protocol</a><a href="opening-summary.json">Aggregate results (JSON)</a></div></header>
 <section id="results"><div class="overline">01 / Recorded samples</div><h2>Held-out comparison</h2>
 <div class="grid"><div class="panel"><div class="num">@@P@@</div> names retained on training coverage</div><div class="panel"><div class="num">@@N@@</div> paired held-out five-second intervals</div><div class="panel"><div class="num">@@BEST@@</div> lowest net RMS on these two dates</div></div>
 <p>@@TAKE@@</p>
@@ -26,7 +27,11 @@ TEMPLATE="""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 <div class="panel"><h3>Frozen excitation</h3><p>A binned exponential-history Poisson fit estimates excitation. Its branching radius is fixed; the current intensity varies. A simple activity gate is the comparator.</p></div>
 <div class="panel"><h3>Lagged, costed marks</h3><p>Long-only minimum-variance allocation, 15% per name. One-second execution lag, half-spread, and turnover fee. No order-queue or market impact model.</p></div></div>
 <p>Benchmarked separately on a synthetic native fixture (30 names): <strong>@@NATIVE@@ µs</strong> median and <strong>@@P99@@ µs</strong> p99, above the 50 µs target. Eigen runtime allocation guard covers the tested kernels only, not an exchange-to-action pipeline. <a href="FREE_OPENING_METHODS.md">Read the full protocol and commands</a>.</p></section>
-<section id="demo"><div class="overline">03 / Educational visual</div><h2>What bulk clipping does</h2>
+<section id="session-diagnostics"><div class="overline">03 / Recorded session diagnostics</div><h2>The risk–turnover trade-off</h2>
+<p>Explore aggregated replay results by covariance-window ratio, excitation bucket, and turnover budget. The diagnostics use held-out groups, not an individual quote or return timeline.</p>
+@@SESSION@@
+<div class="actions"><a href="session-explorer.html">Open the aggregate explorer</a></div></section>
+<section id="demo"><div class="overline">04 / Educational visual</div><h2>What bulk clipping does</h2>
 <p>This is a stylized spectrum, <strong>not market data</strong>. Adjust the ratio of names to observations and toggle clipping. The colored band is the ideal unit-variance Marchenko–Pastur bulk; the outlier is kept.</p>
 <div class="panel">
 <label for="q">Aspect ratio q: <output id="readout" for="q">0.50</output></label><input id="q" type="range" min="0.2" max="0.8" step="0.01" value="0.5">
@@ -47,7 +52,7 @@ function plot(){
 }
 q.addEventListener('input',plot);mode.addEventListener('input',plot);plot();
 </script></body></html>"""
-def publish(s,native,dst):
+def publish(s,native,dst,session=None):
     p=s['pooled']; best=min(p,key=lambda a:p[a]['net_rms_bps'])
     delta=100*(p['hawkes']['net_rms_bps']/p['rie']['net_rms_bps']-1)
     dg=100*(p['hawkes']['net_rms_bps']/p['activity']['net_rms_bps']-1)
@@ -58,6 +63,23 @@ def publish(s,native,dst):
     regime=' '.join(f"{label}: {g[k]['hawkes']['intervals']} intervals, net RMS {g[k]['hawkes']['net_rms_bps']:.2f} bps for Hawkes versus {g[k]['rie']['net_rms_bps']:.2f} for plain RIE." for k,label in (('calm','Calm'),('high_excitation','High excitation')) if 'hawkes' in g[k])
     t=dict(REGIME=regime,P=s['n_symbols'],N=p['hawkes']['intervals'],BEST=NAMES[best],TAKE=take,ROWS=rows,TAIL=p['hawkes']['tail_count'],
            NATIVE=f"{native['all_us'][0]:.2f}",P99=f"{native['all_us'][2]:.2f}")
+    t['SESSION']=''
+    t['SESSION_HERO']=''
+    if session is not None:
+        assert not session['pilot']
+        r=session['fixed_penalty_comparison']
+        dd=r['directional']['pooled']['net_rms_bps']
+        rr=r['rie']['pooled']['net_rms_bps']
+        t['SESSION_HERO']=(f'<div class="panel"><strong>Latest: full-session directional replay.</strong> '
+                           f'{session["sample_intervals"]:,} paired held-out observations. '
+                           '<a href="session-results.html">See the results</a> · '
+                           '<a href="session-explorer.html">Explore the cost frontier</a>.</div>')
+        t['SESSION']=(f"<p><strong>{session['sample_intervals']:,} paired five-second observations</strong> from "
+                      f"09:35–16:00 ET. At the same spread penalty, directional Hawkes + RIE recorded "
+                      f"{dd:.3f} bp net RMS versus {rr:.3f} bp for plain RIE.</p>"
+                      '<p><a href="session-results.html">Full-session results</a> · '
+                      '<a href="FREE_SESSION_METHODS.md">Methods</a> · '
+                      '<a href="SESSION_DATA.md">Data and replay</a></p>')
     page=TEMPLATE
     for k,v in t.items():page=page.replace('@@'+k+'@@',str(v))
     assert '@@' not in page
@@ -68,4 +90,7 @@ def publish(s,native,dst):
     (dst/'opening-summary.json').write_text(json.dumps(z,indent=2,sort_keys=True)+'\n')
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--data',type=Path,default=Path('data/derived/study'));p.add_argument('--out',type=Path,default=Path('docs'))
-    a=p.parse_args(); publish(json.loads((a.data/'summary.json').read_text()),json.loads((a.data/'native.json').read_text()),a.out)
+    p.add_argument('--session',type=Path)
+    a=p.parse_args()
+    publish(json.loads((a.data/'summary.json').read_text()),json.loads((a.data/'native.json').read_text()),a.out,
+            json.loads(a.session.read_text()) if a.session else None)

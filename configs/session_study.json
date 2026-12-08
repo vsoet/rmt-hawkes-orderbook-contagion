@@ -1,0 +1,17 @@
+{
+  "archive_config": "free_session_data.json",
+  "quote_eligibility_floor": 0.97,
+  "decays": [0.70, 0.90, 0.97],
+  "rie_bandwidth": 0.08,
+  "gate_quantile": 0.75,
+  "gate_lift": 0.75,
+  "q_targets": [0.25, 0.50, 0.75],
+  "primary_q": 0.50,
+  "penalties": [0.0, 0.01, 0.04, 0.16, 0.64, 1.0],
+  "fixed_diagnostic_penalty": 0.04,
+  "min_publish_intervals": 100,
+  "weight_cap": 0.15,
+  "fee_bps_per_unit_turnover": 0.1,
+  "allocation_max_iterations": 120,
+  "allocation_displacement_tolerance": 1e-8
+}

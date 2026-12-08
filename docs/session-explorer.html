@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aggregate held-out Nasdaq ITCH results for covariance cleaning, directional order flow, and spread-aware allocation.">
+  <title>Session diagnostics | RMT + Hawkes</title>
+  <link rel="stylesheet" href="session-explorer.css">
+  <script src="session-explorer.js" defer></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Research navigation">
+    <a href="./">Project overview</a>
+    <a href="session-results.html">Full-session results</a>
+    <a href="https://github.com/vsoet/rmt-hawkes-orderbook-contagion">GitHub repository</a>
+  </nav>
+  <header>
+    <div class="overline">Recorded windows / Out-of-sample diagnostics</div>
+    <h1>How much does it cost to rebalance?</h1>
+    <p class="lead">Compare risk and turnover across covariance windows and market-stress buckets, using held-out Nasdaq ITCH replay aggregates.</p>
+    <p id="sample" class="muted"></p>
+  </header>
+  <p id="load-status" class="note" role="status">Loading published aggregates…</p>
+  <noscript><p class="note">This explorer needs JavaScript. <a href="session-diagnostics.json">Read the aggregate data directly</a>.</p></noscript>
+  <div id="content" hidden>
+    <section aria-labelledby="config-title">
+      <div class="overline">01 / View controls</div>
+      <h2 id="config-title">Choose a market regime</h2>
+      <div class="panel controls">
+        <div><label for="aspect">Aspect ratio q</label><select id="aspect"></select><p>Names divided by return observations.</p></div>
+        <div><label for="regime">Excitation bucket</label><select id="regime"></select><p>Groups of intervals, not a replay timeline.</p></div>
+        <div><label for="penalty">L1 spread multiplier (λ)</label><select id="penalty"></select><p>Scales signal-time trading costs in the objective.</p></div>
+        <div><label for="budget">Mean turnover budget <output id="budget-value" for="budget"></output></label><input id="budget" type="range" min="0" value="0" step="any"><p>Fades points beyond this budget.</p></div>
+      </div>
+      <p id="selection" class="muted" role="status" aria-live="polite"></p>
+    </section>
+    <section aria-labelledby="cost-title">
+      <div class="overline">02 / Empirical trade-offs</div>
+      <h2 id="cost-title">Cost–risk frontier</h2>
+      <p class="muted">Lower and left is better. The dashed line joins nondominated settings in this view. A dot highlighted here is not a recommended or tuned-on-holdout strategy.</p>
+      <div class="panel">
+        <svg id="frontier" viewBox="0 0 560 340" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">Risk versus turnover across reported settings</title><desc id="chart-desc"></desc></svg>
+        <ul id="legend" class="legend" aria-label="Method legend"></ul>
+      </div>
+      <p id="budget-result" class="muted"></p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Selected settings, scroll for more columns">
+        <table>
+          <caption>Aggregate values for the selected q, bucket, and penalty.</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Intervals</th><th scope="col">Net RMS (bp)</th><th scope="col">Mean turnover (%)</th><th scope="col">Mean MP bulk share (%)</th></tr></thead>
+          <tbody id="metrics"></tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="spectral-title">
+      <div class="overline">03 / Interpret the signal</div>
+      <h2 id="spectral-title">Excitation is not the branching radius</h2>
+      <p class="muted">In a frozen linear Hawkes fit the branching matrix, and hence its spectral radius, are fixed. Conditional excitation can change between intervals. The selector groups intervals by that time-varying signal, not by the radius.</p>
+      <ul id="hawkes" class="signal"></ul>
+      <ul id="notes" class="muted"></ul>
+      <a href="session-diagnostics.json">Download aggregate diagnostics (JSON)</a>
+    </section>
+  </div>
+  <footer>Offline single-venue research, not trading advice. Intervals from the same date are not independent. No order, quote, or timestamped return records are served by this explorer.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,91 @@
+{
+  "synthetic_fixture": true,
+  "eigen_allocation_guard": true,
+  "alloc_tolerance": 1e-09,
+  "alloc_iter_limit": 22,
+  "optimized_iteration_histogram": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2000
+  ],
+  "n_steps_per_run": 2000,
+  "n_runs_per_version": 5,
+  "quantiles": [
+    "p50",
+    "p95",
+    "p99"
+  ],
+  "metric": "median across the run-level wall-clock quantiles",
+  "environment": "Pinned logical CPU 0, Intel Xeon Platinum 8573C cloud VM, GCC 14.2, Linux, -O3 -march=native. Concurrent ingest and scheduler tails are not controlled.",
+  "includes": "Rolling covariance, activity arithmetic, RIE, quadratic allocation; excludes Python bindings, network and directional model.",
+  "baseline": {
+    "rolling_and_intensity_us": [
+      1.698,
+      1.908,
+      4.356
+    ],
+    "spectral_us": [
+      58.557,
+      88.444,
+      8122.78
+    ],
+    "qp_us": [
+      18.525,
+      21.112,
+      59.673
+    ],
+    "all_us": [
+      79.336,
+      122.236,
+      8308.64
+    ]
+  },
+  "optimized": {
+    "rolling_and_intensity_us": [
+      1.682,
+      1.86,
+      2.289
+    ],
+    "spectral_us": [
+      48.884,
+      71.774,
+      8094.73
+    ],
+    "qp_us": [
+      4.782,
+      5.461,
+      7.97
+    ],
+    "all_us": [
+      55.403,
+      81.887,
+      8105.45
+    ]
+  },
+  "latency_gate": {
+    "median_us_strictly_below": 45.0,
+    "pass_gate": false
+  },
+  "rolling_cov_abs_error": 5.9557e-23,
+  "portfolio_sum_abs_error": 4.44089e-16
+}

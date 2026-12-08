@@ -1,0 +1,90 @@
+{
+  "source": "Nasdaq official Historical TotalView-ITCH 5.0 sample directory",
+  "train": [
+    "2019-01-30",
+    "2019-03-27",
+    "2019-07-30"
+  ],
+  "validation": [
+    "2019-08-30",
+    "2019-10-30"
+  ],
+  "heldout": [
+    "2019-12-30",
+    "2020-01-30"
+  ],
+  "symbols": [
+    "AAPL",
+    "AMAT",
+    "AMD",
+    "AMZN",
+    "BAC",
+    "C",
+    "CSCO",
+    "CVX",
+    "FB",
+    "GOOG",
+    "GOOGL",
+    "IBM",
+    "INTC",
+    "IWM",
+    "JPM",
+    "MSFT",
+    "MU",
+    "NFLX",
+    "NVDA",
+    "ORCL",
+    "PFE",
+    "QQQ",
+    "SPY",
+    "TSLA",
+    "V",
+    "WFC",
+    "XLE",
+    "XLF",
+    "XLK",
+    "XOM"
+  ],
+  "opening": [
+    "09:35:00",
+    "16:00:00"
+  ],
+  "adaptive_training_only": true,
+  "fallback_pilot": [
+    "08:00:00",
+    "08:05:00"
+  ],
+  "windows": [
+    40,
+    60,
+    120
+  ],
+  "primary_window": 60,
+  "quote_max_age_seconds": 30,
+  "fixed_fee_bps_per_unit_turnover": 0.1,
+  "gross_long_only_limit": 0.15,
+  "prefix_bytes": 402653184,
+  "availability_note": "Seven original verified MMDDYYYY payloads plus two later compatible SMMDDYY files, frozen as supplemental replication separate from the original holdout. Archived sample dates are not contiguous.",
+  "directional": true,
+  "require_market_close": true,
+  "replay_progress_seconds": 1800,
+  "archive_bytes": {
+    "2019-01-30": 4764426091,
+    "2019-03-27": 5510131732,
+    "2019-07-30": 3662140094,
+    "2019-08-30": 4075649457,
+    "2019-10-30": 3872931242,
+    "2019-12-30": 3524013057,
+    "2020-01-30": 5597158940,
+    "2021-07-13": 5996745270,
+    "2021-08-13": 4889328604
+  },
+  "supplemental": [
+    "2021-07-13",
+    "2021-08-13"
+  ],
+  "archive_names": {
+    "2021-07-13": "S071321-v50.txt.gz",
+    "2021-08-13": "S081321-v50.txt.gz"
+  }
+}
