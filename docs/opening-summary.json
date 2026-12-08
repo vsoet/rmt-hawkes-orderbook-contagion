@@ -1,0 +1,295 @@
+{
+  "interval_seconds": 5,
+  "n_days": 2,
+  "n_symbols": 30,
+  "native_synthetic": {
+    "all_us": [
+      84.7,
+      156.788,
+      255.462
+    ],
+    "eigen_allocation_guard": true,
+    "n_steps": 2000,
+    "qp_us": [
+      16.637,
+      18.528,
+      72.197
+    ],
+    "rolling_and_intensity_us": [
+      1.77,
+      1.928,
+      2.216
+    ],
+    "rolling_cov_abs_error": 5.9557e-23,
+    "spectral_us": [
+      65.979,
+      124.404,
+      212.177
+    ],
+    "synthetic_fixture": true,
+    "weight_sum_max_error": 9.72347e-11
+  },
+  "pooled": {
+    "activity": {
+      "es_99_bps": 4.741831374505995,
+      "gated_intervals": 9,
+      "gross_rms_bps": 1.8419816625570857,
+      "intervals": 94,
+      "mean_net_bps": -0.476960290902052,
+      "net_rms_bps": 1.8706295418492316,
+      "sequence_drawdown_bps": 58.92182491023523,
+      "tail_count": 1,
+      "total_cost_bps": 41.14277732427671,
+      "turnover": 15.436029629236888
+    },
+    "equal": {
+      "es_99_bps": 4.814397197202746,
+      "gated_intervals": 9,
+      "gross_rms_bps": 2.316564867561602,
+      "intervals": 94,
+      "mean_net_bps": 0.11384612301314341,
+      "net_rms_bps": 2.316438057743763,
+      "sequence_drawdown_bps": 37.894290256446084,
+      "tail_count": 1,
+      "total_cost_bps": 0.09404105988620941,
+      "turnover": 0.028327452521289598
+    },
+    "hawkes": {
+      "es_99_bps": 4.701606605110566,
+      "gated_intervals": 9,
+      "gross_rms_bps": 1.8489927667688888,
+      "intervals": 94,
+      "mean_net_bps": -0.46275596127468194,
+      "net_rms_bps": 1.8773842194548271,
+      "sequence_drawdown_bps": 58.413789951832214,
+      "tail_count": 1,
+      "total_cost_bps": 40.26607551991663,
+      "turnover": 15.08928557993567
+    },
+    "lw": {
+      "es_99_bps": 4.598870838488897,
+      "gated_intervals": 9,
+      "gross_rms_bps": 1.8230249870833188,
+      "intervals": 94,
+      "mean_net_bps": -0.44858148762561045,
+      "net_rms_bps": 1.8399373072196674,
+      "sequence_drawdown_bps": 55.42763892761538,
+      "tail_count": 1,
+      "total_cost_bps": 36.387695343042566,
+      "turnover": 13.727410631232194
+    },
+    "mp": {
+      "es_99_bps": 5.10925543790028,
+      "gated_intervals": 9,
+      "gross_rms_bps": 1.8299395144022776,
+      "intervals": 94,
+      "mean_net_bps": -0.5885663920029984,
+      "net_rms_bps": 1.898941904651058,
+      "sequence_drawdown_bps": 66.08686244422901,
+      "tail_count": 1,
+      "total_cost_bps": 43.89063538150274,
+      "turnover": 16.08783642542106
+    },
+    "rie": {
+      "es_99_bps": 4.53222235974449,
+      "gated_intervals": 9,
+      "gross_rms_bps": 1.8475721789999073,
+      "intervals": 94,
+      "mean_net_bps": -0.40464606357209193,
+      "net_rms_bps": 1.862030347053504,
+      "sequence_drawdown_bps": 54.97924274670773,
+      "tail_count": 1,
+      "total_cost_bps": 36.62787181359498,
+      "turnover": 13.683351785427492
+    },
+    "sample": {
+      "es_99_bps": 4.808779936120403,
+      "gated_intervals": 9,
+      "gross_rms_bps": 1.8430994003569596,
+      "intervals": 94,
+      "mean_net_bps": -0.5650609721141956,
+      "net_rms_bps": 1.9062071517161001,
+      "sequence_drawdown_bps": 64.17426198444987,
+      "tail_count": 1,
+      "total_cost_bps": 44.94207749036651,
+      "turnover": 16.146025518826516
+    }
+  },
+  "ratio": 0.5,
+  "regimes": {
+    "calm": {
+      "activity": {
+        "es_99_bps": 4.741831374505995,
+        "gated_intervals": 0,
+        "gross_rms_bps": 1.7171847274185377,
+        "intervals": 85,
+        "mean_net_bps": -0.5225715440725475,
+        "net_rms_bps": 1.757503082209702,
+        "sequence_drawdown_bps": 53.778316404440304,
+        "tail_count": 1,
+        "total_cost_bps": 36.39809665313726,
+        "turnover": 13.677506413925032
+      },
+      "equal": {
+        "es_99_bps": 4.814397197202746,
+        "gated_intervals": 0,
+        "gross_rms_bps": 2.2300677331696757,
+        "intervals": 85,
+        "mean_net_bps": 0.04192902796600869,
+        "net_rms_bps": 2.229994511260694,
+        "sequence_drawdown_bps": 38.52529307709518,
+        "tail_count": 1,
+        "total_cost_bps": 0.07998839424849134,
+        "turnover": 0.02455622787699851
+      },
+      "hawkes": {
+        "es_99_bps": 4.701606605110566,
+        "gated_intervals": 0,
+        "gross_rms_bps": 1.72353293975794,
+        "intervals": 85,
+        "mean_net_bps": -0.5020782539008345,
+        "net_rms_bps": 1.7713916337691078,
+        "sequence_drawdown_bps": 53.037573470614554,
+        "tail_count": 1,
+        "total_cost_bps": 34.83917773684486,
+        "turnover": 13.088869785460949
+      },
+      "lw": {
+        "es_99_bps": 4.598870838488897,
+        "gated_intervals": 0,
+        "gross_rms_bps": 1.7068805208960998,
+        "intervals": 85,
+        "mean_net_bps": -0.5103432359592048,
+        "net_rms_bps": 1.7406605149290448,
+        "sequence_drawdown_bps": 51.57534261542196,
+        "tail_count": 1,
+        "total_cost_bps": 32.74927921170067,
+        "turnover": 12.458109121492214
+      },
+      "mp": {
+        "es_99_bps": 5.10925543790028,
+        "gated_intervals": 0,
+        "gross_rms_bps": 1.695380089373709,
+        "intervals": 85,
+        "mean_net_bps": -0.629645609435785,
+        "net_rms_bps": 1.7850333793372017,
+        "sequence_drawdown_bps": 59.40270200248787,
+        "tail_count": 1,
+        "total_cost_bps": 39.72489642577726,
+        "turnover": 14.801591855873848
+      },
+      "rie": {
+        "es_99_bps": 4.53222235974449,
+        "gated_intervals": 0,
+        "gross_rms_bps": 1.7252082018365742,
+        "intervals": 85,
+        "mean_net_bps": -0.47813508921574627,
+        "net_rms_bps": 1.7563341908052654,
+        "sequence_drawdown_bps": 51.747129610494326,
+        "tail_count": 1,
+        "total_cost_bps": 33.298202995070845,
+        "turnover": 12.582669329530273
+      },
+      "sample": {
+        "es_99_bps": 4.808779936120403,
+        "gated_intervals": 0,
+        "gross_rms_bps": 1.7317702651391453,
+        "intervals": 85,
+        "mean_net_bps": -0.6253270954503165,
+        "net_rms_bps": 1.814549938775739,
+        "sequence_drawdown_bps": 59.52163026721746,
+        "tail_count": 1,
+        "total_cost_bps": 40.926680391342884,
+        "turnover": 14.792276451111166
+      }
+    },
+    "high_excitation": {
+      "activity": {
+        "es_99_bps": 4.259284451508526,
+        "gated_intervals": 9,
+        "gross_rms_bps": 2.75460781362029,
+        "intervals": 9,
+        "mean_net_bps": -0.0461873442918159,
+        "net_rms_bps": 2.7158077752476646,
+        "sequence_drawdown_bps": 5.171318988679285,
+        "tail_count": 1,
+        "total_cost_bps": 4.744680671139453,
+        "turnover": 1.7585232153118553
+      },
+      "equal": {
+        "es_99_bps": 3.2470548367696885,
+        "gated_intervals": 9,
+        "gross_rms_bps": 3.013419316873561,
+        "intervals": 9,
+        "mean_net_bps": 0.7930631317916383,
+        "net_rms_bps": 3.0129128884906518,
+        "sequence_drawdown_bps": 3.493953615771872,
+        "tail_count": 1,
+        "total_cost_bps": 0.014052665637718068,
+        "turnover": 0.0037712246442910893
+      },
+      "hawkes": {
+        "es_99_bps": 4.256064101988163,
+        "gated_intervals": 9,
+        "gross_rms_bps": 2.7661984969424505,
+        "intervals": 9,
+        "mean_net_bps": -0.09137875313879658,
+        "net_rms_bps": 2.6790196068533465,
+        "sequence_drawdown_bps": 5.404882667375821,
+        "tail_count": 1,
+        "total_cost_bps": 5.426897783071773,
+        "turnover": 2.00041579447472
+      },
+      "lw": {
+        "es_99_bps": 3.764289154129264,
+        "gated_intervals": 9,
+        "gross_rms_bps": 2.682432460775457,
+        "intervals": 9,
+        "mean_net_bps": 0.13472391330278013,
+        "net_rms_bps": 2.5966494711256605,
+        "sequence_drawdown_bps": 4.111944512927845,
+        "tail_count": 1,
+        "total_cost_bps": 3.6384161313418963,
+        "turnover": 1.2693015097399802
+      },
+      "mp": {
+        "es_99_bps": 4.620285787041634,
+        "gated_intervals": 9,
+        "gross_rms_bps": 2.7979979121200005,
+        "intervals": 9,
+        "mean_net_bps": -0.2005960051377941,
+        "net_rms_bps": 2.7512199218601365,
+        "sequence_drawdown_bps": 6.724103432987905,
+        "tail_count": 1,
+        "total_cost_bps": 4.165738955725469,
+        "turnover": 1.286244569547209
+      },
+      "rie": {
+        "es_99_bps": 3.7249505956899336,
+        "gated_intervals": 9,
+        "gross_rms_bps": 2.746350589592671,
+        "intervals": 9,
+        "mean_net_bps": 0.28941695639575515,
+        "net_rms_bps": 2.660668819894837,
+        "sequence_drawdown_bps": 3.86467105671473,
+        "tail_count": 1,
+        "total_cost_bps": 3.3296688185241305,
+        "turnover": 1.1006824558972212
+      },
+      "sample": {
+        "es_99_bps": 3.9973600491885186,
+        "gated_intervals": 9,
+        "gross_rms_bps": 2.6750295161057434,
+        "intervals": 9,
+        "mean_net_bps": 0.0041190816158365225,
+        "net_rms_bps": 2.6181108640349575,
+        "sequence_drawdown_bps": 4.680490761290734,
+        "tail_count": 1,
+        "total_cost_bps": 4.015397099023623,
+        "turnover": 1.3537490677153472
+      }
+    }
+  },
+  "scope": "historical Nasdaq-only opening samples; exploratory not a production system or an independently sampled macro study",
+  "window": 60
+}
