@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Independent Nasdaq follow-up | RMT + Hawkes</title><style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b1420;color:#eaf2fa;font:1rem/1.6 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px clamp(16px,4vw,40px) 50px}a{color:#8eebed;text-underline-offset:3px}
+nav{display:flex;gap:15px;flex-wrap:wrap}a:focus-visible,.scroll:focus-visible{outline:2px solid #ffca9f;outline-offset:4px}
+h1{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.045em;line-height:1.1}p{color:#b7cadd}strong{color:#eaf2fa}
+.scroll{overflow:auto;border:1px solid #375269;border-radius:10px}
+table{border-collapse:collapse;min-width:620px;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #375269}thead{color:#8eebed}tr:nth-child(2n){background:#142536}
+</style></head><body><main>
+<nav aria-label="Research navigation"><a href="./">Project overview</a><a href="session-results.html">Original full-session results</a><a href="FREE_SESSION_METHODS.md">Original replay methods</a></nav>
+<h1>Independent Nasdaq follow-up</h1>
+<p><strong>Decision: keep sample covariance as the baseline.</strong> With observed spreads and the same cost model, signed Hawkes excitation did not improve pooled net RMS or tail risk over simple sample covariance. It also did not improve the pooled held-out volatility forecast beyond observable activity. The result is specific to these sessions and this implementation.</p>
+<h2>Protocol</h2>
+<p>We selected three fresh dates before scoring (8, 11 and 18 December 2025) from the <a href="https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/">Nasdaq TotalView-ITCH sample archive</a>. Each replay verified all 23,100 regular-session evaluation seconds (09:35–16:00 ET) for the same 30-name universe, with only the FB-to-META ticker mapping. All 4,595 eligible five-second intervals per date matched across the execution scenarios (13,785 pooled; 138 pooled tail observations per policy). Original model parameters and gates were frozen; no 2025 data were used to tune them.</p>
+<p>All policies faced identical position caps, turnover-penalty settings (0.16), fill rules and fees (0.1 bp per unit turnover). The replay charges spread on the trade from drifted holdings and holds for five seconds after the modeled fill. We scale the half-spread used both in the allocator and in scored costs and test one extra second of delay without changing the holding period.</p>
+<h2>Matched execution sensitivity</h2>
+<p>Each cell is net RMS / 99% expected shortfall in basis points, lower is better.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Pooled execution sensitivity"><table><thead><tr><th scope="col">Execution</th><th scope="col">Sample covariance</th><th scope="col">Activity + RIE</th><th scope="col">Signed Hawkes + RIE</th></tr></thead><tbody>
+<tr><th scope="row">0.5× spread, 1 s delay</th><td>0.7118 / 2.5288</td><td>0.7064 / 2.4691</td><td>0.7063 / 2.4686</td></tr>
+<tr><th scope="row">1× spread, 1 s delay</th><td>0.7050 / 2.4806</td><td>0.7098 / 2.5003</td><td>0.7099 / 2.5001</td></tr>
+<tr><th scope="row">2× spread, 1 s delay</th><td>0.7311 / 2.5931</td><td>0.7466 / 2.6504</td><td>0.7466 / 2.6502</td></tr>
+<tr><th scope="row">1× spread, 2 s delay</th><td>0.7051 / 2.4487</td><td>0.7093 / 2.4751</td><td>0.7094 / 2.4752</td></tr>
+</tbody></table></div>
+<p>At observed spreads, signed Hawkes lowered modeled cost from 0.00734 to 0.00328 bp per interval (55%) versus sample covariance. It improved both risk metrics on December 8 and worsened both on December 11 and 18. Under half spreads it beat sample covariance, but its incremental improvement over the activity-only arm was just 0.00018 bp RMS. The unsigned-Hawkes and activity-only policies had identical scored results under the frozen rules; this does not imply their signals coincide in general. Plain Stieltjes RIE recorded 0.8061 bp RMS and 2.8724 bp expected shortfall at observed spreads.</p>
+<h2>Does signed excitation add predictive information?</h2>
+<p>A separate nested ridge regression tests a five-second equal-weight log-variance target, measured after a one-second delay. Both fits used the original three training dates (13,785 observations) and the same penalty. The base model included time of day, trades, order-flow imbalance counts and sizes, absolute side imbalance, spreads, recent variance and unsigned excitation/activity. The extension added only the frozen signed Hawkes score. No thresholds were adjusted on the held-out dates.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Held-out forecast mean squared error"><table><thead><tr><th scope="col">2025 session</th><th scope="col">Observable activity model</th><th scope="col">Plus signed excitation</th></tr></thead><tbody>
+<tr><th scope="row">December 8</th><td>0.124244</td><td>0.123743</td></tr>
+<tr><th scope="row">December 11</th><td>0.151504</td><td>0.151786</td></tr>
+<tr><th scope="row">December 18</th><td>0.223549</td><td>0.225204</td></tr>
+<tr><th scope="row">Pooled</th><td>0.166432</td><td>0.166911</td></tr>
+</tbody></table></div>
+<p>Pooled mean squared error increased 0.29%. This is an out-of-sample prediction check, not causal evidence or a profitability result.</p>
+<h2 id="assumptions">Assumptions and what happens if we relax them</h2>
+<h3>1. Fixed universe and five-second horizon</h3>
+<p><strong>Why use it:</strong> The same universe and holding interval isolate differences among covariance methods without introducing name selection or horizon tuning. <strong>Relaxation, not tested here:</strong> Predeclare other universe and horizon cohorts. Longer intervals could average quote noise but also dilute transient excitation; broader universes change liquidity and the covariance estimation problem.</p>
+<h3>2. Local covariance and a frozen excitation map</h3>
+<p><strong>Why use it:</strong> A rolling sample covariance is a transparent short-horizon reference, while freezing cleaning and excitation settings makes cross-date transfer testable. Neither requires that all intraday returns be independent. <strong>Relaxation, not tested here:</strong> Compare predeclared shrinkage baselines and strictly walk-forward updates. Faster adaptation could help after structural changes, but it can raise estimation noise and turnover.</p>
+<h3>3. Spread-based costs and deterministic fills</h3>
+<p><strong>Why use it:</strong> A common observable spread and fee avoid giving one method a cheaper simulator. <strong>Measured relaxation:</strong> The two risk metrics switched their ranking against sample covariance at half the spread. Sample covariance beat signed Hawkes at observed and double spreads and with one extra second of delay. <strong>Still untested:</strong> Queue position, fill probability, size-dependent impact and routing costs could change the results; no execution claims follow from this replay.</p>
+<h3>4. Signed order flow as a proxy for incremental information</h3>
+<p><strong>Why use it:</strong> Best-quote changes and executions are observable on the replay tape. Conditioning on simple activity measures asks whether a specific excitation score adds information those measures miss. <strong>Measured relaxation:</strong> Adding that score did not improve pooled held-out forecast loss. <strong>Still untested:</strong> More venues or depth-aware trade classification could change the proxy and its predictive value; either should be evaluated on separately held-out sessions.</p>
+<h3>5. Dependence and coverage</h3>
+<p><strong>Why use it:</strong> Date-level holdouts keep future sessions out of model fitting. The 13,785 intervals give within-sample resolution, but adjacent intervals are dependent and three dates do not establish regime or market generalization. <strong>Relaxation, not tested here:</strong> Use a larger untouched calendar spanning volatility and liquidity regimes, then quantify paired day-level variation; do not substitute an interval-level IID test for date coverage.</p>
+<p>Aggregate results only. No raw Nasdaq records or timestamped panels are distributed. <a href="session-results.html">Return to the original results</a>.</p>
+</main></body></html>

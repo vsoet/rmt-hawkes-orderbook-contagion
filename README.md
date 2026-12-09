@@ -7,6 +7,8 @@ Can covariance cleaning and a causal order-flow excitation signal improve out-of
 **Full-session extension.** Seven audited sessions, 9,190 paired held-out five-second intervals, and 92 pooled 99% tail observations per comparison. At the same spread penalty, directional Hawkes + Stieltjes RIE recorded 0.840 bp net RMS versus 0.858 bp for plain RIE; sample covariance led the validation-selected policies (0.822 bp). See the [results](docs/SESSION_RESULTS.md), [methods](docs/FREE_SESSION_METHODS.md), and [aggregate explorer](https://vsoet.github.io/rmt-hawkes-orderbook-contagion/session-explorer.html). Two held-out dates limit what this says about repeatability.
 
 
+**Independent 2025 follow-up.** Signed Hawkes did not improve pooled risk at observed spreads or the held-out volatility forecast beyond observable activity. Sample covariance remains the baseline. See the [matched-cost results and assumptions review](https://vsoet.github.io/rmt-hawkes-orderbook-contagion/independent-follow-up.html).
+
 - `cpp/`: C++17/Eigen engine, bindings, and native tests.
 - `python/rhoc/`: data adapters, experiments, and plots.
 - `configs/`, `docs/`, `reports/`: settings, methodology, and technical note.
