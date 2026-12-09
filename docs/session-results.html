@@ -23,8 +23,9 @@ th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #375269}thead{co
 <div class="scroll" tabindex="0" role="region" aria-label="Scroll results table"><table><thead><tr><th scope="col">Date</th><th scope="col">Paired intervals</th><th scope="col">RIE net RMS (bp)</th><th scope="col">Directional Hawkes + RIE net RMS (bp)</th></tr></thead><tbody><tr><th scope="row">2019-12-30</th><td>4,595</td><td>0.525</td><td>0.524</td></tr><tr><th scope="row">2020-01-30</th><td>4,595</td><td>1.093</td><td>1.066</td></tr></tbody></table></div>
 <p>Excitation bins, from lowest to highest: 3,273, 2,106, 2,409, 1,402.</p>
 <p>At spread multiplier 0.04 in the highest excitation quartile, directional Hawkes + RIE recorded 1.399 bp net RMS versus 1.460 bp for RIE, on 1,402 paired intervals. Expected shortfall here uses 15 intervals per policy.</p>
-<h2>Later replication</h2>
-<p>Two separately designated 2021 sessions are pending and are not included in the primary figures.</p>
+<h2>Later replication (not pooled with the primary study)</h2>
+<p>On 2021-07-13, 2021-08-13, the already frozen policies at a common spread multiplier of 0.04 scored 9,190 paired observations. Directional Hawkes + RIE recorded 0.471 bp net RMS versus 0.471 bp for plain RIE. Stationarity and cross-market transfer were not established.</p>
+<p>On 2021-07-13, net RMS was 0.577 bp with directional Hawkes and 0.579 bp with plain RIE. On 2021-08-13, net RMS was 0.332 bp with directional Hawkes and 0.331 bp with plain RIE. Pooled 99% expected shortfall was 1.933 bp versus 1.926 bp, based on 92 tail intervals per policy. The five-second intervals are serially dependent; the two dates are a replication check, not an inference sample.</p>
 <p><a href="session-replay-audit.json">Session coverage and source checks</a>.</p>
 <h2>Native C++ and Python interface</h2>
 <p>In matched, allocation-guarded synthetic runs, native median improved from 79.336 to 55.403 µs. The strict 45 µs target did not pass. This timing excludes the Python binding and directional model; VM scheduling affected tail timings. <a href="session-native-timing.json">Native benchmark</a>.</p>

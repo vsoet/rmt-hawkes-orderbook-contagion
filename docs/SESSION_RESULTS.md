@@ -39,9 +39,11 @@ Excitation bins, from lowest to highest: 3,273, 2,106, 2,409, 1,402.
 
 At spread multiplier 0.04 in the highest excitation quartile, directional Hawkes + RIE recorded 1.399 bp net RMS versus 1.460 bp for RIE, on 1,402 paired intervals. Expected shortfall here uses 15 intervals per policy.
 
-### Later replication
+### Later replication (not pooled with the primary study)
 
-Two separately designated 2021 sessions are pending and are not included in the primary figures.
+On 2021-07-13, 2021-08-13, the already frozen policies at a common spread multiplier of 0.04 scored 9,190 paired observations. Directional Hawkes + RIE recorded 0.471 bp net RMS versus 0.471 bp for plain RIE. Stationarity and cross-market transfer were not established.
+
+On 2021-07-13, net RMS was 0.577 bp with directional Hawkes and 0.579 bp with plain RIE. On 2021-08-13, net RMS was 0.332 bp with directional Hawkes and 0.331 bp with plain RIE. Pooled 99% expected shortfall was 1.933 bp versus 1.926 bp, based on 92 tail intervals per policy. The five-second intervals are serially dependent; the two dates are a replication check, not an inference sample.
 
 [Session coverage and source checks](session-replay-audit.json).
 

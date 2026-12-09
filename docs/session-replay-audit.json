@@ -68,5 +68,25 @@
     "min_name_quote_seconds": 23100,
     "open_and_close_markers_checked": true,
     "role": "heldout"
+  },
+  {
+    "complete_seconds": 23100,
+    "compressed_bytes_read": 5935988736,
+    "compressed_prefix_sha256": "75c72d4cba5ee073acf17aa65978d6a341e7e45e7e48dd8c0c24d4a113d83753",
+    "day": "2021-07-13",
+    "messages_through_close": 453547300,
+    "min_name_quote_seconds": 23100,
+    "open_and_close_markers_checked": true,
+    "role": "supplemental"
+  },
+  {
+    "complete_seconds": 23100,
+    "compressed_bytes_read": 4834983936,
+    "compressed_prefix_sha256": "f9a775fe39b4b40b1816dfc3574dfd37f58cf5ddeba3d8ce31daf9b49980d715",
+    "day": "2021-08-13",
+    "messages_through_close": 362220288,
+    "min_name_quote_seconds": 23100,
+    "open_and_close_markers_checked": true,
+    "role": "supplemental"
   }
 ]
