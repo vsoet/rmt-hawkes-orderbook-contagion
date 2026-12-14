@@ -16,3 +16,7 @@ Can covariance cleaning and a causal order-flow excitation signal improve out-of
 - `data/`: local-only market records and derived bars; not tracked.
 
 Research only, not a live trading system or a profitability claim.
+
+## Desk benchmark extension
+
+[Causal inventory hedge replay and reproduction guide](experiments/desk/README.md). Synthetic verification complete; the new empirical test is pending authorized market data.
